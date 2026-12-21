@@ -31,4 +31,6 @@ package("mip", base_path="$(MPY_LIB_DIR)/micropython/mip", opt=3)
 # umqtt directly: its manifest would also freeze micropython-lib's ssl.
 package("umqtt", ("simple.py",), base_path="$(MPY_LIB_DIR)/micropython/umqtt.simple", opt=3)
 package("umqtt", ("robust.py",), base_path="$(MPY_LIB_DIR)/micropython/umqtt.robust", opt=3)
-require("aiohttp", opt=3)
+# aiohttp through lib/aiohttp/manifest.py: its files in a fixed order.
+add_library("tdsh", "$(TDSH_PY_DIR)/lib")
+require("aiohttp", library="tdsh", opt=3)

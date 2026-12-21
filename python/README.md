@@ -39,7 +39,9 @@ it.
 
 `ssl` and `requests` are micropython-lib's with one change each, so that
 they check certificates by default as CPython does (`python/modules/`);
-`umqtt` and `aiohttp` are frozen unchanged.
+`umqtt` and `aiohttp` are frozen unchanged (aiohttp through
+`python/lib/aiohttp/manifest.py`, which names its two files in a fixed
+order, so the generated tables are the same on every machine).
 
 ```python
 import requests, websocket
